@@ -7,7 +7,7 @@
    ============================================================ */
 window.AI_OFFICE_CONFIG = {
   // Google Cloud Console > 사용자 인증 정보 > OAuth 2.0 클라이언트 ID
-  GOOGLE_CLIENT_ID: "YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com",
+  GOOGLE_CLIENT_ID: "165834915548-sske67fenata58gcr3qndvb7nnqg4hf1.apps.googleusercontent.com",
 
   // Render 웹 서비스 주소 (끝에 / 없이)
   RELAY_URL: "https://YOUR-SUBDOMAIN.onrender.com",
