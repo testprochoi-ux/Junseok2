@@ -10,5 +10,5 @@ window.AI_OFFICE_CONFIG = {
   GOOGLE_CLIENT_ID: "165834915548-sske67fenata58gcr3qndvb7nnqg4hf1.apps.googleusercontent.com",
 
   // Render 웹 서비스 주소 (끝에 / 없이)
-  RELAY_URL: "https://YOUR-SUBDOMAIN.onrender.com",
+  RELAY_URL: "https://junseok.onrender.com",
 };
