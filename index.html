@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#F7F4EE" />
+  <title>AI 비서실</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <div id="preview-banner" class="preview-banner hidden">
+      <span>미리보기 모드</span> 실제 연결 전 화면 확인용입니다
+    </div>
+
+    <!-- ── 로그인 ─────────────────────────────────────────── -->
+    <section id="login-view" class="login-view">
+      <div class="login-card">
+        <div class="brand-mark" aria-hidden="true"><span>AI</span></div>
+        <h1>AI 비서실</h1>
+        <p class="tagline">피클AI와 메타 뮤즈가<br />함께 일하는 나만의 비서실</p>
+
+        <div id="gsi-button" class="gsi-slot"></div>
+        <p id="login-hint" class="hint"></p>
+
+        <ul class="login-points">
+          <li><span class="mini-avatar pickle">픽</span><span><strong>피클AI</strong> · 일정과 할 일 정리</span></li>
+          <li><span class="mini-avatar muse">뮤</span><span><strong>메타 뮤즈</strong> · 기획과 아이디어</span></li>
+        </ul>
+
+        <button id="preview-link" class="text-button" type="button">로그인 없이 화면 미리 보기</button>
+      </div>
+      <p class="login-foot">허용된 구글 계정만 들어올 수 있어요</p>
+    </section>
+
+    <!-- ── 앱 ──────────────────────────────────────────────── -->
+    <section id="app-view" class="app-view hidden">
+      <header class="app-header">
+        <div class="brand-mini">
+          <span class="brand-mark small" aria-hidden="true"><span>AI</span></span>
+          <span class="brand-title">AI 비서실</span>
+        </div>
+        <div class="header-right">
+          <span id="sync-state" class="sync-state" title="릴레이 연결 상태">
+            <span class="sync-dot"></span><span id="sync-text">연결됨</span>
+          </span>
+          <button id="logout" class="icon-button" type="button" aria-label="로그아웃" title="로그아웃">
+            <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
+              <path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+              <path d="M10 8l-4 4 4 4M6 12h9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <nav class="tabbar" role="tablist" aria-label="비서실 화면">
+        <span class="tab-indicator" aria-hidden="true"></span>
+        <button class="tab active" role="tab" aria-selected="true" data-tab="office" type="button">
+          <span>비서실 지시</span>
+          <span id="office-badge" class="tab-badge hidden">0</span>
+        </button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="room" type="button">
+          <span>에이전트 채팅방</span>
+          <span id="room-badge" class="tab-badge hidden">0</span>
+        </button>
+      </nav>
+
+      <main class="panels">
+        <!-- 비서실 지시 -->
+        <section id="panel-office" class="panel office-panel" role="tabpanel" aria-label="비서실 지시">
+          <div class="panel-scroll">
+            <div class="section-label">대상 선택</div>
+            <div class="target-grid" role="radiogroup" aria-label="지시 대상">
+              <button class="target-card active" data-target="pickle" role="radio" aria-checked="true" type="button">
+                <span class="avatar pickle">픽</span>
+                <span class="target-copy">
+                  <strong>피클AI</strong>
+                  <em>일정·정리·실행</em>
+                </span>
+                <span class="check" aria-hidden="true"></span>
+              </button>
+              <button class="target-card" data-target="agent-room" role="radio" aria-checked="false" type="button">
+                <span class="avatar muse">뮤</span>
+                <span class="target-copy">
+                  <strong>메타 뮤즈</strong>
+                  <em>기획·아이디어</em>
+                </span>
+                <span class="check" aria-hidden="true"></span>
+              </button>
+            </div>
+
+            <div class="composer-card">
+              <label class="visually-hidden" for="office-input">지시 내용</label>
+              <textarea id="office-input" rows="3" maxlength="2000"
+                placeholder="하고 싶은 일을 한 번에 지시해 보세요.&#10;예: 이번 주 금요일 저녁 약속 후보 3개만 추려 줘."></textarea>
+              <div class="composer-foot">
+                <span id="office-counter" class="counter">0 / 2000</span>
+                <button id="office-send" class="primary-button" type="button">
+                  지시 보내기
+                  <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
+                    <path d="M4 12h14M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="section-head">
+              <span class="section-label">지시 내역</span>
+              <span id="office-count" class="count-label"></span>
+            </div>
+            <div id="office-list" class="office-list" aria-live="polite"></div>
+          </div>
+        </section>
+
+        <!-- 에이전트 채팅방 -->
+        <section id="panel-room" class="panel room-panel hidden" role="tabpanel" aria-label="에이전트 채팅방">
+          <div class="room-status">
+            <span class="status-left">
+              <span id="status-pulse" class="status-pulse"></span>
+              <span id="room-status-text">대기 중인 질문이 없어요</span>
+            </span>
+            <button id="clean-button" class="text-button small" type="button">정리</button>
+          </div>
+
+          <div id="chat" class="chat" aria-live="polite"></div>
+
+          <div class="room-composer">
+            <div class="mode-row">
+              <div class="mode-toggle" role="radiogroup" aria-label="질문 방식">
+                <button class="mode active" data-mode="single" role="radio" aria-checked="true" type="button">💬 1회 질문</button>
+                <button class="mode" data-mode="meeting" role="radio" aria-checked="false" type="button">🤝 자동 회의</button>
+              </div>
+              <div id="turn-pills" class="turn-pills hidden" role="radiogroup" aria-label="회의 턴 수">
+                <button class="turn-pill active" data-turns="4" role="radio" aria-checked="true" type="button">4턴</button>
+                <button class="turn-pill" data-turns="6" role="radio" aria-checked="false" type="button">6턴</button>
+                <button class="turn-pill" data-turns="8" role="radio" aria-checked="false" type="button">8턴</button>
+              </div>
+            </div>
+            <div class="input-shell">
+              <label class="visually-hidden" for="room-input">메시지</label>
+              <textarea id="room-input" rows="1" maxlength="4000" placeholder="메시지를 입력하세요"></textarea>
+              <button id="room-send" class="send-button" type="button" aria-label="보내기">
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                  <path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+            <p class="composer-hint">Enter 전송 · Shift+Enter 줄바꿈</p>
+          </div>
+
+          <div id="undo-bar" class="undo-bar hidden">
+            대화를 화면에서 정리했어요
+            <button id="undo-button" class="text-button small" type="button">되돌리기</button>
+          </div>
+        </section>
+      </main>
+    </section>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status"></div>
+
+  <script src="config.js"></script>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="app.js"></script>
+</body>
+</html>
